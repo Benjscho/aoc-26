@@ -1,0 +1,15 @@
+name = "aoc-26"
+version = "0.1.0"
+defaultTargets = ["aoc-26"]
+
+[[lean_lib]]
+name = "Aoc26"
+
+[[lean_exe]]
+name = "aoc-26"
+root = "Main"
+
+[[require]]
+name = "batteries"
+git = "https://github.com/leanprover-community/batteries"
+rev = "v4.36.0"
