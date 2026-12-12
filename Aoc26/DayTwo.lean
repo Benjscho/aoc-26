@@ -61,14 +61,21 @@ def solve_day_two_p2 (input : String) : Int := Id.run do
   let mut old := 0 
   let mut result := 0
   -- take the max that there is left and then decrement
-  while (!move_map.isEmpty) do
-    let move := (move_map.keysIter.map (fun x => (move_score old x, x))).fold 
-      (fun x y => if x.fst > y.fst then x else y) (0, 0)
-    result := result + move.fst
-    old := move.snd
-    -- TODO: figure out proving the move must be in the map because of ^
-    move_map := move_map.insert move.snd ((move_map.get! move.snd) - 1)
-    move_map := move_map.filter (fun _ y => y > 0)
+  while !move_map.isEmpty do
+    let first :: rest := move_map.keys.attach | break 
+    let move := rest.foldl (fun a b => 
+      if move_score old a.val > move_score old b.val
+      then a else b) first 
+
+    have h : move.val ∈ move_map := Std.HashMap.mem_of_mem_keys move.property
+
+    let count := move_map[move.val]'h
+
+    result := result + move_score old move.val
+
+    old := move.val
+    move_map := move_map.insert move.val (count - 1)
+    move_map := move_map.filter (fun _ count => count > 0)
   result
   
 
